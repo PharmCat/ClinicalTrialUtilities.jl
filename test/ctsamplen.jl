@@ -67,6 +67,10 @@ println(" ---------------------------------- ")
     t = ClinicalTrialUtilities.ctsamplen(param=:or, type=:ei,  alpha=0.05, beta=0.2, diff=exp(0.5), a=0.25, b=0.25, logscale = false)
     @test ceil(t.result) == 366
     Base.show(io, t)
+    t = ClinicalTrialUtilities.ctsamplen(param=:or, type=:ei,  alpha=0.05, beta=0.2, diff=0.5, a=0.25, b=0.3)
+    @test ceil(t.result) == 1398
+    t = ClinicalTrialUtilities.ctsamplen(param=:or, type=:ei,  alpha=0.05, beta=0.2, diff=0.5, a=0.3, b=0.25)
+    @test ceil(t.result) == 1398
     #15.2
     t = ClinicalTrialUtilities.ctsamplen(param=:or, type=:ns,  alpha=0.05, beta=0.2, diff=exp(0.2), a=0.4, b=0.25, logscale = false)
     @test ceil(t.result) == 242

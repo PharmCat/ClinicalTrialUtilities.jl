@@ -79,7 +79,7 @@ function or_equality(p₀::Real, p₁::Real, α::Real, β::Real, k::Real)::Float
 end
 function or_equivalence(p₀::Real, p₁::Real, δ::Real, α::Real, β::Real, k::Real)::Float64
     OR = p₀ * (1 - p₁) / p₁ / (1 - p₀)
-    return (1 / k / p₀ / (1 - p₀) + 1 / p₁ / (1 - p₁)) * ((quantile(ZDIST, 1 - α) + quantile(ZDIST, 1 - β / 2))/(log(OR) - δ))^2
+    return (1 / k / p₀ / (1 - p₀) + 1 / p₁ / (1 - p₁)) * ((quantile(ZDIST, 1 - α) + quantile(ZDIST, 1 - β / 2))/(δ - abs(log(OR))))^2
 end
 function or_superiority(p₀::Real, p₁::Real, δ::Real, α::Real, β::Real, k::Real)::Float64
     OR = p₀ *(1 - p₁) / p₁ / (1 - p₀)
